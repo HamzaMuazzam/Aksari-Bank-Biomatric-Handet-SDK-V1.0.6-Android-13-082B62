@@ -1,0 +1,6 @@
+<resources>
+    <usb-device
+        class="11"
+        protocol="0"
+        subclass="0" />
+</resources>

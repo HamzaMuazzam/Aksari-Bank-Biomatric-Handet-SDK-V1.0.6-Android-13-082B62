@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">NewMidX</string>
+    <string name="app_name">Askari Biometric</string>
 
     <string name="fp">Fingerprint</string>
     <string name="qrbarcode">QR Barcode</string>

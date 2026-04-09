@@ -129,13 +129,17 @@ public class FingerPrintWithDBActivity extends Activity {
                 dismissProgress();
                 if (i == FingerSDK.RESULT_OK) {
 
-                    String toAnsiIso = ConversionsEx.getInstance().ToAnsiIso(bytes, ConversionsEx.ISO_19794_2005, ConversionsEx.COORD_MIRRORV);
-                    String toAnsiIsoTemp = ConversionsEx.getInstance().ToAnsiIso(temp, ConversionsEx.ISO_19794_2005, ConversionsEx.COORD_MIRRORV);
+                    // bytes and temp are already in ISO 19794-2 2005 format because
+                    // captureBytes was called with ISO_19794_2_2005. ToAnsiIso() only
+                    // works on STD_TEMPLATE format and returns "" for everything else.
+                    // Base64-encode the raw ISO bytes directly instead.
+                    String toAnsiIso = (bytes != null) ? Base64.encodeToString(bytes, Base64.NO_WRAP) : "";
+                    String toAnsiIsoTemp = (temp != null) ? Base64.encodeToString(temp, Base64.NO_WRAP) : "";
 
-                    Log.e("OKOKOKOK", toAnsiIso);
-                    Log.e("OKOKOKOK", toAnsiIsoTemp);
+//                    Log.e("STRING", toAnsiIso);
+                    Log.e("STRING", toAnsiIsoTemp);
 
-//                    uploadDataToWeb(toAnsiIsoTemp,bitmap);
+                    uploadDataToWeb(toAnsiIsoTemp,bitmap);
                 } else {
                 }
             }

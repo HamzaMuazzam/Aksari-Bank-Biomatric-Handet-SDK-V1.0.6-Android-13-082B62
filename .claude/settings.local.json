@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//private/tmp/fingerprint_sdk/**)",
+      "Bash(unzip -q classes.jar)",
+      "Read(//private/tmp/**)",
+      "Bash(unzip -q \"/Users/Apple/Desktop/NewMidX 新指纹/MidX/app/libs/libCommon_v1.0.0_c1.aar\")",
+      "Bash(mkdir -p /tmp/common_sdk)",
+      "Read(//tmp/**)",
+      "Bash(find . -name \"OnCaptureBytesListener.class\" -exec file {} \\\\;)",
+      "Bash(javap -public ./com/fgtit/data/ConversionsEx.class)",
+      "Bash(javap -public ./com/hfteco/finger/FingerSDK.class)",
+      "Bash(javap -verbose ./com/fgtit/data/ConversionsEx.class)"
+    ]
+  }
+}

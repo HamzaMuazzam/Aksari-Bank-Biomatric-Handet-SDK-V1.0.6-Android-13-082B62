@@ -130,6 +130,12 @@ public class MainActivity extends BaseActivity {
         }
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        startActivity(new Intent(MainActivity.this, FingerPrintWithDBActivity.class));
+    }
+
     private void showListDialog() {
         // 定义列表项
         String[] items = new String[]{getString(R.string.item_fast), getString(R.string.item_ocr), getString(R.string.item_ocr_new)};

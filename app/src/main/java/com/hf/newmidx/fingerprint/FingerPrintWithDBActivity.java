@@ -38,8 +38,12 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
+import com.dawn.java.ui.homePage.HomeActivity;
 import com.fgtit.data.ConversionsEx;
+import com.hf.newmidx.EasyPermission;
+import com.hf.newmidx.MainActivity;
 import com.hf.newmidx.R;
+import com.hf.newmidx.qrbarcode.ScanActivity;
 import com.hfteco.finger.FingerSDK;
 import com.hfteco.finger.OnCaptureBytesListener;
 
@@ -59,6 +63,7 @@ public class FingerPrintWithDBActivity extends Activity {
 
     private Uri imageUri;
     private Bitmap capturedBitmap;
+    EasyPermission easyPermission;
 
 
     private static final int CAMERA_PERMISSION = 2001;
@@ -76,6 +81,20 @@ public class FingerPrintWithDBActivity extends Activity {
         StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
         StrictMode.setThreadPolicy(policy);
         StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectNetwork().penaltyLog().build());
+        easyPermission = new EasyPermission(this);
+        if (!easyPermission.manage_storage(this)) {
+            return;
+        }
+        easyPermission.storage(allGranted -> {
+            if (allGranted) {
+                easyPermission.phone(allGranted2 -> {
+                    if (allGranted2) {}
+                });
+            }
+        });
+
+        easyPermission.storageAndCameraPhoneState(allGranted -> {});
+        easyPermission.manage_storage(this);
 
         fingerSDK = new FingerSDK(this, (i, s) -> runOnUiThread(new Runnable() {
             @Override

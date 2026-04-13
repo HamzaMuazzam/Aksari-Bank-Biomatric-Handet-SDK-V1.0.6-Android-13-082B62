@@ -3,6 +3,7 @@ package com.hf.newmidx;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.View;
 import android.widget.ArrayAdapter;
 
@@ -133,7 +134,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        startActivity(new Intent(MainActivity.this, FingerPrintWithDBActivity.class));
+        new Handler().postDelayed(() -> startActivity(new Intent(MainActivity.this, FingerPrintWithDBActivity.class)), 2000);
     }
 
     private void showListDialog() {

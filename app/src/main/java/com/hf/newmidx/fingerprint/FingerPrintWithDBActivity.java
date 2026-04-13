@@ -141,11 +141,11 @@ public class FingerPrintWithDBActivity extends Activity {
 
 
     private void hostCapture() {
-        showProgress();
+//        showProgress();
         fingerSDK.captureBytes(FingerSDK.TEMPLEATES.ISO_19794_2_2005, new OnCaptureBytesListener() {
             @Override
             public void capture(int i, byte[] bytes, Bitmap bitmap, byte[] temp) {
-                dismissProgress();
+
                 if (i == FingerSDK.RESULT_OK) {
 
                     // bytes and temp are already in ISO 19794-2 2005 format because
@@ -245,24 +245,6 @@ public class FingerPrintWithDBActivity extends Activity {
                 if (fos != null) fos.close();
             } catch (Exception ignored) {
             }
-        }
-    }
-
-    @SuppressLint("NewApi")
-    private void saveIsoBase64ToTxt(String isoBase64) {
-        try {
-            String fileName = "finger_iso_" + System.currentTimeMillis() + ".txt";
-            File file = new File(getExternalFilesDir(null), fileName);
-
-            FileOutputStream fos = new FileOutputStream(file);
-            fos.write(isoBase64.getBytes(StandardCharsets.UTF_8));
-            fos.flush();
-            fos.close();
-
-            Log.d("ISO_SAVE", "Saved at: " + file.getAbsolutePath());
-
-        } catch (Exception e) {
-            e.printStackTrace();
         }
     }
 
@@ -436,9 +418,20 @@ public class FingerPrintWithDBActivity extends Activity {
 
         if (requestCode == CAMERA_REQUEST && resultCode == RESULT_OK) {
             try {
-                capturedBitmap = MediaStore.Images.Media.getBitmap(
+                Bitmap originalBitmap = MediaStore.Images.Media.getBitmap(
                         this.getContentResolver(),
                         imageUri
+                );
+
+                // Reduce size to 70%
+                int width = (int) (originalBitmap.getWidth() * 0.7);
+                int height = (int) (originalBitmap.getHeight() * 0.7);
+
+                capturedBitmap = Bitmap.createScaledBitmap(
+                        originalBitmap,
+                        width,
+                        height,
+                        true
                 );
                 onImageCaptured(capturedBitmap);
 
@@ -457,18 +450,17 @@ public class FingerPrintWithDBActivity extends Activity {
     private void onImageCaptured(final Bitmap bitmap) {
 
         // UI thread → show loader
-        runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                showProgress();
-            }
-        });
+//        runOnUiThread(new Runnable() {
+//            @Override
+//            public void run() {
+//            }
+//        });
 
         // 🔵 BACKGROUND THREAD (heavy work)
         new Thread(new Runnable() {
             @Override
             public void run() {
-
+                showProgress();
                 final String type = wasFrontCamera ? "FRONT_CAMERA" : "BACK_CAMERA";
                 Log.e("onImageCaptured", type);
 

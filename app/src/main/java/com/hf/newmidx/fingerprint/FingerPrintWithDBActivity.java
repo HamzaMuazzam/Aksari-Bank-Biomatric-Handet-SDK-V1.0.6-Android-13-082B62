@@ -460,7 +460,7 @@ public class FingerPrintWithDBActivity extends Activity {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                showProgress();
+//                showProgress();
                 final String type = wasFrontCamera ? "FRONT_CAMERA" : "BACK_CAMERA";
                 Log.e("onImageCaptured", type);
 
@@ -482,7 +482,7 @@ public class FingerPrintWithDBActivity extends Activity {
                         webView.evaluateJavascript(js, new ValueCallback<String>() {
                             @Override
                             public void onReceiveValue(String value) {
-                                dismissProgress(); // ✅ dismiss loader
+//                                dismissProgress(); // ✅ dismiss loader
 
                                 Log.e("JS_CALLBACK",
                                         "onImageReceived returned: " + value);
